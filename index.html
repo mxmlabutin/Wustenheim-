@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Site of Wustenheim | Ministry of Citizenship</title>
+  <style>
+    :root {
+      --navy: #0f1f4b;
+      --navy-light: #1b316e;
+      --gold: #c9a227;
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --border-focus: #0f1f4b;
+      --red: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gov-bar {
+      background: #09132e;
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding: 6px 16px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flag-frame {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      line-height: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      letter-spacing: 0.03em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    nav button {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    nav button:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    nav button.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 2px;
+      padding: 28px 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .panel-header {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .panel-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .panel-header p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1f2937;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .req {
+      color: var(--red);
+      margin-left: 2px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 0.94rem;
+      color: var(--text);
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(15, 31, 75, 0.12);
+    }
+
+    .dob-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1.2fr;
+      gap: 8px;
+    }
+
+    .form-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notice {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 11px 18px;
+      border-radius: 3px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-primary {
+      width: 100%;
+      max-width: 280px;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .alert {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 3px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .alert.success {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #86efac;
+      display: block;
+    }
+
+    .alert.error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      display: block;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+
+    .info-card small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-card strong {
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .flag-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .symbol-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .symbol-box {
+      border: 1px solid #e2e8f0;
+      padding: 16px;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    .symbol-box h3 {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .symbol-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      background: #e2e8f0;
+      border-top: 1px solid #cbd5e1;
+      text-align: center;
+      color: #334155;
+      font-size: 0.78rem;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gov-bar">
+    Official Government Portal &mdash; Republic of Wustenheim
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="flag-frame">
+          <svg width="135" height="81" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" aria-label="Flag of Wustenheim">
+            <rect width="300" height="60" y="0" fill="#1C2E82" />
+            <rect width="300" height="60" y="60" fill="#FFFFFF" />
+            <rect width="300" height="60" y="120" fill="#1C2E82" />
+            <polygon points="60,67 65.5,84 83.5,84 69,94.5 74.5,111.5 60,101 45.5,111.5 51,94.5 36.5,84 54.5,84" fill="#FFF200" />
+            <polygon points="150,67 155.5,84 173.5,84 159,94.5 164.5,111.5 150,101 135.5,111.5 141,94.5 126.5,84 144.5,84" fill="#FFF200" />
+            <polygon points="240,67 245.5,84 263.5,84 249,94.5 254.5,111.5 240,101 225.5,111.5 231,94.5 216.5,84 234.5,84" fill="#FFF200" />
+          </svg>
+        </div>
+        <div>
+          <h1>Official Site of Wustenheim</h1>
+          <p>Ministry of Citizenship &amp; Civil Registry</p>
+        </div>
+      </div>
+
+      <nav aria-label="Primary Navigation">
+        <button id="tab-apply" class="active" onclick="switchTab('apply')">Passport Application</button>
+        <button id="tab-symbols" onclick="switchTab('symbols')">Flag &amp; Symbols</button>
+        <button id="tab-geography" onclick="switchTab('geography')">Geography</button>
+        <button id="tab-information" onclick="switchTab('information')">Information</button>
+        <button id="tab-contact" onclick="switchTab('contact')">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="section-apply" class="panel">
+      <div class="panel-header">
+        <h2>Form WH-101: Passport Application</h2>
+        <p>Complete all required fields accurately. Submitted records are archived for official review.</p>
+      </div>
+
+      <form id="passportForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="dobDay">Date of Birth <span class="req">*</span></label>
+            <div class="dob-row">
+              <select id="dobDay" required aria-label="Day">
+                <option value="">Day</option>
+              </select>
+              <select id="dobMonth" required aria-label="Month">
+                <option value="">Month</option>
+                <option value="01">January</option>
+                <option value="02">February</option>
+                <option value="03">March</option>
+                <option value="04">April</option>
+                <option value="05">May</option>
+                <option value="06">June</option>
+                <option value="07">July</option>
+                <option value="08">August</option>
+                <option value="09">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+              <select id="dobYear" required aria-label="Year">
+                <option value="">Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Gender <span class="req">*</span></label>
+            <select id="gender" required>
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Non-binary">Non-binary</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country of Origin <span class="req">*</span></label>
+            <input type="text" id="country" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="discord">Discord Username <span class="req">*</span></label>
+            <input type="text" id="discord" required />
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <p class="notice">By submitting this form, you confirm that the information provided is accurate.</p>
+          <button type="submit" class="btn-primary">Submit Application</button>
+        </div>
+      </form>
+
+      <div id="formAlert" class="alert"></div>
+    </section>
+
+    <section id="section-symbols" class="panel hidden">
+      <div class="panel-header">
+        <h2>National Flag &amp; State Symbols</h2>
+        <p>Official heraldic standards of the Republic of Wustenheim.</p>
+      </div>
+
+      <div class="flag-showcase">
+        <div class="flag-frame">
+          <svg width="270" height="162" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" aria-label="National Flag of Wustenheim">
+            <rect width="300" height="60" y="0" fill="#1C2E82" />
+            <rect width="300" height="60" y="60" fill="#FFFFFF" />
+            <rect width="300" height="60" y="120" fill="#1C2E82" />
+            <polygon points="60,67 65.5,84 83.5,84 69,94.5 74.5,111.5 60,101 45.5,111.5 51,94.5 36.5,84 54.5,84" fill="#FFF200" />
+            <polygon points="150,67 155.5,84 173.5,84 159,94.5 164.5,111.5 150,101 135.5,111.5 141,94.5 126.5,84 144.5,84" fill="#FFF200" />
+            <polygon points="240,67 245.5,84 263.5,84 249,94.5 254.5,111.5 240,101 225.5,111.5 231,94.5 216.5,84 234.5,84" fill="#FFF200" />
+          </svg>
+        </div>
+        <p class="notice">Triband proportion: Navy blue, white, navy blue with three five-pointed yellow stars.</p>
+      </div>
+
+      <div class="symbol-list">
+        <div class="symbol-box">
+          <h3>Navy Blue Bands</h3>
+          <p>Represent sovereignty, institutional stability, and maritime corridors.</p>
+        </div>
+        <div class="symbol-box">
+          <h3>White Center Band</h3>
+          <p>Symbolizes civil transparency, neutrality, and administrative order.</p>
+        </div>
+        <div class="symbol-box">
+          <h3>Three Yellow Stars</h3>
+          <p>Denote civic unity, citizen participation, and continuity of the republic.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="section-geography" class="panel hidden">
+      <div class="panel-header">
+        <h2>Geography &amp; Territorial Overview</h2>
+        <p>Spatial profile and administrative structure of Wustenheim.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <small>Capital Status</small>
+          <strong>No Designated Capital</strong>
+        </div>
+        <div class="info-card">
+          <small>Regional Context</small>
+          <strong>Danube Border Pocket</strong>
+        </div>
+        <div class="info-card">
+          <small>Adjacent States</small>
+          <strong>Croatia &amp; Serbia Corridor</strong>
+        </div>
+      </div>
+
+      <div class="symbol-box">
+        <h3>Territorial Notes</h3>
+        <p>Wustenheim is organized as a capital-less republic referencing riverine border pockets along the Danube between Croatia and Serbia. Governance operates primarily through digital registries, diplomatic correspondence, and community citizenship records.</p>
+      </div>
+    </section>
+
+    <section id="section-information" class="panel hidden">
+      <div class="panel-header">
+        <h2>State Information</h2>
+        <p>Core institutional parameters of the Republic of Wustenheim.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <small>Official Name</small>
+          <strong>Republic of Wustenheim</strong>
+        </div>
+        <div class="info-card">
+          <small>Working Languages</small>
+          <strong>English &amp; German</strong>
+        </div>
+        <div class="info-card">
+          <small>Currency Reference</small>
+          <strong>Wustenheim Dollar</strong>
+        </div>
+        <div class="info-card">
+          <small>Citizenship Process</small>
+          <strong>Form WH-101 Review</strong>
+        </div>
+      </div>
+
+      <div class="symbol-box">
+        <h3>Registry Policy</h3>
+        <p>All passport submissions are collected for review by the Ministry of Citizenship. Applicants are responsible for keeping their email address and Discord handle up to date for verification notices.</p>
+      </div>
+    </section>
+
+    <section id="section-contact" class="panel hidden">
+      <div class="panel-header">
+        <h2>Official Contact</h2>
+        <p>Direct correspondence channel for citizenship inquiries and diplomatic messages.</p>
+      </div>
+
+      <div class="contact-box">
+        <div class="form-group">
+          <label for="officialEmailDisplay">Ministry Email Address</label>
+          <input type="text" id="officialEmailDisplay" readonly />
+        </div>
+
+        <div class="contact-actions">
+          <a id="mailtoLink" class="btn-primary" href="#">Send Email</a>
+          <button type="button" class="btn-outline" onclick="copyContactEmail()">Copy Email</button>
+        </div>
+
+        <div id="contactAlert" class="alert"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Republic of Wustenheim &mdash; Ministry of Citizenship &amp; Civil Registry
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "wustenheim_applications_v5";
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1584925584734289931/8WbS7D0-xTLSQ-fFQXxGytCve2_c-99FOu7ey29dyvYIlili_mE-cnKKC6khIAbTYaYk";
+    const CONTACT_EMAIL = "contact@wustenheim.org"; // Replace with your real email address
+
+    (function initPortal() {
+      const daySelect = document.getElementById("dobDay");
+      for (let d = 1; d <= 31; d++) {
+        const val = String(d).padStart(2, "0");
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = d;
+        daySelect.appendChild(opt);
+      }
+
+      const yearSelect = document.getElementById("dobYear");
+      const currentYear = new Date().getFullYear();
+      for (let y = currentYear; y >= 1920; y--) {
+        const opt = document.createElement("option");
+        opt.value = String(y);
+        opt.textContent = y;
+        yearSelect.appendChild(opt);
+      }
+
+      document.getElementById("officialEmailDisplay").value = CONTACT_EMAIL;
+      document.getElementById("mailtoLink").href = `mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${encodeURIComponent("Wustenheim Citizenship Inquiry")}`;
+    })();
+
+    function switchTab(tabName) {
+      const tabs = ["apply", "symbols", "geography", "information", "contact"];
+      tabs.forEach((name) => {
+        document.getElementById(`section-${name}`).classList.toggle("hidden", name !== tabName);
+        document.getElementById(`tab-${name}`).classList.toggle("active", name === tabName);
+      });
+    }
+
+    async function copyContactEmail() {
+      const alertBox = document.getElementById("contactAlert");
+      try {
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
+        alertBox.className = "alert success";
+        alertBox.textContent = "Email address copied to clipboard.";
+      } catch {
+        alertBox.className = "alert error";
+        alertBox.textContent = "Could not copy automatically. Select and copy the address above.";
+      }
+    }
+
+    function getApplications() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveApplications(apps) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+    }
+
+    async function sendToDiscord(app) {
+      if (!DISCORD_WEBHOOK_URL) return;
+
+      const content = [
+        "**New Wustenheim Passport Application**",
+        `• **Full Name:** ${app.fullName}`,
+        `• **Date of Birth:** ${app.dob}`,
+        `• **Gender:** ${app.gender}`,
+        `• **Country:** ${app.country}`,
+        `• **Email:** ${app.email}`,
+        `• **Discord:** ${app.discord}`,
+        `• **Status:** ${app.status}`
+      ].join("\n");
+
+      const res = await fetch(DISCORD_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: "Wustenheim Registry",
+          content
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error(`Webhook failed: ${res.status}`);
+      }
+    }
+
+    document.getElementById("passportForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const day = document.getElementById("dobDay").value;
+      const month = document.getElementById("dobMonth").value;
+      const year = document.getElementById("dobYear").value;
+
+      const newApp = {
+        id: Date.now(),
+        fullName: document.getElementById("fullName").value.trim(),
+        dob: `${year}-${month}-${day}`,
+        gender: document.getElementById("gender").value,
+        country: document.getElementById("country").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        discord: document.getElementById("discord").value.trim(),
+        status: "Pending",
+        submittedAt: new Date().toISOString()
+      };
+
+      const apps = getApplications();
+      apps.unshift(newApp);
+      saveApplications(apps);
+
+      const alertBox = document.getElementById("formAlert");
+      try {
+        await sendToDiscord(newApp);
+        this.reset();
+        alertBox.className = "alert success";
+        alertBox.textContent = "Application received. Status: Pending review.";
+      } catch {
+        this.reset();
+        alertBox.className = "alert error";
+        alertBox.textContent = "Application saved locally, but forwarding failed. Check webhook configuration.";
+      }
+    });
+  </script>
+</body>
+</html>
